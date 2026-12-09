@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77", "wheel", "Cython>=3.0", "numpy>=1.23", "scipy>=1.8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyEDM"
+version = "0.1.0"
+description = "Fast empirical dynamic modelling in Cython: simplex, S-Map, CCM and Nested-Library Analysis"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "scipy>=1.8"]
+
+[tool.setuptools]
+packages = ["cyEDM"]
