@@ -1,4 +1,3 @@
-"""cyEDM.ccm: cross mapping and convergent cross mapping (CCM)."""
 import warnings
 import numpy as np
 
@@ -68,7 +67,11 @@ def CCM(cause      : np.ndarray,
     E, tau     : embedding of `effect`.
     Tp         : cross-map lag; row t estimates cause[t + Tp]. Scan Tp over negative and positive values for
                  the extended-CCM lag test (Ye et al. 2015).
-    lib_sizes  : library sizes (default: 10 sizes from d + 2 to all usable rows).
+    lib_sizes  : int n         - n evenly spaced sizes from d + 2 to all usable rows (rounded down; duplicates
+                                 removed, so very small series can give fewer than n sizes). With n = 1 the
+                                 single size is d + 2.
+                 sequence      - the library sizes themselves, e.g. [10, 50, 200]. For one size, pass [500].
+                 None          - same as 10.
     n_samples  : random libraries per size.
     sampling   : "random"     - independent random library for every size and sample
                  "nested"     - each sample draws one random ordering; libraries are its prefixes, so
@@ -102,7 +105,14 @@ def CCM(cause      : np.ndarray,
         raise ValueError(f"Only {n_usable} usable time points; need more than knn = {K}.")
 
     if lib_sizes is None:
-        lib_sizes = np.linspace(min(d + 2, n_usable), n_usable, 10)
+        lib_sizes = 10
+    if isinstance(lib_sizes, (int, np.integer)) and not isinstance(lib_sizes, (bool, np.bool_)):
+        n_sizes = int(lib_sizes)
+        if n_sizes < 1:
+            raise ValueError("An integer lib_sizes is the number of sizes and must be >= 1.")
+        lib_sizes = np.linspace(min(d + 2, n_usable), n_usable, n_sizes)
+    elif np.ndim(lib_sizes) == 0:
+        raise TypeError("lib_sizes must be an int (number of sizes) or a sequence of library sizes.")
     lib_sizes = np.unique(np.asarray(lib_sizes, dtype=np.intp))
     lib_sizes = lib_sizes[lib_sizes > 0]
     cap = n_usable if (sampling == "contiguous" or not replace) else np.iinfo(np.intp).max
