@@ -4,7 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cyEDM"
-version = "0.1.0"
+authors = [
+    { name = "Yong-Jin Huang" }
+]
+version = "0.1.1"
 description = "Fast empirical dynamic modelling in Cython: simplex, S-Map, CCM and Nested-Library Analysis"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
